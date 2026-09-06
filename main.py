@@ -16,7 +16,7 @@ pygame.display.set_caption("Space Wars") #Se muestra el nombre del juego
 cianNeon = (0, 255, 245) #Color para las letras
 cianNeonOscuro = (0, 180, 220) #Color para seleccionado
 font = pygame.font.Font("assets/fonts/Silkscreen-Regular.ttf", 35) #Fuente
-back = pygame.transform.scale(pygame.image.load("assets/backgrounds/bgdefault.jpeg"), (width, height)) #Fondo
+back = pygame.transform.scale(pygame.image.load("assets/backgrounds/default.jpeg"), (width, height)) #Fondo
 icon = pygame.image.load("assets/icon/icon.png") #Ícono del juego
 pygame.display.set_icon(icon) #Se muestra el ícono
 
@@ -150,13 +150,13 @@ def menu():
         optionsB = font.render("Options", True, cianNeon)
         quitB = font.render("Quit", True, cianNeon)
 
-        titleRect = title.get_rect(center=(width / 2, height / 7))
-        playRect = playB.get_rect(center=(width / 2, height / 7 + 100))
-        loginRect = loginB.get_rect(center=(width / 2, height / 7 + 200))
-        newPlayerRect = newPlayerB.get_rect(center=(width / 2, height / 7 + 300))
-        rankingRect = rankingB.get_rect(center=(width / 2, height / 7 + 400))
-        optionsRect = optionsB.get_rect(center=(width / 2, height / 7 + 500))
-        quitRect = quitB.get_rect(center=(width / 2, height / 7 + 600))
+        titleRect = title.get_rect(center=(width / 2, height / 7 + 70))
+        playRect = playB.get_rect(center=(width / 2, height / 7 + 140))
+        loginRect = loginB.get_rect(center=(width / 2, height / 7 + 210))
+        newPlayerRect = newPlayerB.get_rect(center=(width / 2, height / 7 + 280))
+        rankingRect = rankingB.get_rect(center=(width / 2, height / 7 + 350))
+        optionsRect = optionsB.get_rect(center=(width / 2, height / 7 + 420))
+        quitRect = quitB.get_rect(center=(width / 2, height / 7 + 490))
 
         #Define los colores de los botones
         playColor = cianNeonOscuro if playRect.collidepoint(mousePos) else cianNeon

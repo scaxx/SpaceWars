@@ -1,8 +1,1 @@
-{
-    "Guest": {
-        "totalCoins": 0, 
-        "unlockedSkins": ["default"], 
-        "equippedSkin": "default", 
-        "scores": [0]
-    }
-}
+{"sofi": {"totalCoins": 1, "unlockedSkins": ["default"], "equippedSkin": "default", "scores": [{"date": "2026-09-04", "time": 24.95552086830139, "points": 0}]}}
