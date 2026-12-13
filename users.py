@@ -3,9 +3,15 @@ import datetime
 
 def loadUsers():
 
-    with open("users.json") as users:
+    try:
 
-        usersDict = json.load(users)
+        with open("users.json") as users:
+
+            usersDict = json.load(users)
+
+    except (FileNotFoundError, json.JSONDecodeError):
+
+        return {}
 
     return usersDict
 
