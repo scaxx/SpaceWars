@@ -403,9 +403,14 @@ def rankingPlayers():
         mousePos = pygame.mouse.get_pos()
         myScreen.blit(backMenu, (0, 0))
 
+        #Desplegamos el título
+        title = font.render("Top 10", True, cianNeon)
+        titleRect = title.get_rect(center=(width / 2, height / 5))
+        myScreen.blit(title, titleRect)
+
         #En caso de que quiera volver atrás
         goBack = font.render("Back to Menu", True, cianNeon)
-        goBackRect = goBack.get_rect(center=(width / 2, height / 3 + 300))
+        goBackRect = goBack.get_rect(center=(width / 2, height / 3 + 400))
         goBackColor = cianNeonOscuro if goBackRect.collidepoint(mousePos) else cianNeon
         goBack = font.render("Back to Menu", True, goBackColor)
         myScreen.blit(goBack, goBackRect)
