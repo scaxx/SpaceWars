@@ -930,6 +930,15 @@ def main():
 
         #Manejo de eventos
         run, goHome, musicMuted, effectsMuted = handleEvents(run, homeButtonX, buttonY, buttonWidth, musicMuted, effectsMuted)
+        
+        if not run:
+            if currentPlayer is not None and coinsCollected > 0:
+                usersData = users.loadUsers()
+                users.addCoins(currentPlayer, usersData, coinsCollected)
+                users.saveUsers(usersData)
+            pygame.quit()
+            quit()
+            
         if goHome:
             if currentPlayer is not None and coinsCollected > 0:
                 usersData = users.loadUsers()
