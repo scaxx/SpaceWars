@@ -16,7 +16,8 @@ pygame.display.set_caption("Space Wars") #Se muestra el nombre del juego
 cianNeon = (0, 255, 245) #Color para las letras
 cianNeonOscuro = (0, 180, 220) #Color para seleccionado
 font = pygame.font.Font("assets/fonts/Silkscreen-Regular.ttf", 35) #Fuente
-back = pygame.transform.scale(pygame.image.load("assets/backgrounds/default.jpeg"), (width, height)) #Fondo
+backMenu = pygame.transform.scale(pygame.image.load("assets/backgrounds/menu.jpg"), (width, height)) #Fondo menús
+back = pygame.transform.scale(pygame.image.load("assets/backgrounds/default.jpeg"), (width, height)) #Fondo partida
 icon = pygame.image.load("assets/icon/icon.png") #Ícono del juego
 pygame.display.set_icon(icon) #Se muestra el ícono
 
@@ -133,7 +134,7 @@ def menu():
     global currentPlayer #Se define la variable global para manejar el nombre del jugador actual
 
     while run:
-        myScreen.blit(back, (0, 0))
+        myScreen.blit(backMenu, (0, 0))
 
         #Detecta la posición del mouse
         mousePos = pygame.mouse.get_pos()
@@ -196,10 +197,14 @@ def menu():
                     run = False
                 elif loginRect.collidepoint(event.pos):
                     selected.play()
-                    currentPlayer = loginMenu()
+                    result = loginMenu()
+                    if result is not None:
+                        currentPlayer = result
                 elif newPlayerRect.collidepoint(event.pos):
                     selected.play()
-                    currentPlayer = newPlayerMenu()
+                    result = newPlayerMenu()
+                    if result is not None:
+                        currentPlayer = result
                 elif rankingRect.collidepoint(event.pos):
                     selected.play()
                     rankingPlayers()
@@ -227,7 +232,7 @@ def newPlayerMenu():
     while finished == False:
 
         mousePos = pygame.mouse.get_pos()
-        myScreen.blit(back, (0, 0))
+        myScreen.blit(backMenu, (0, 0))
 
         #Título principal
         enterNewPlayer = font.render("Enter new player name", True, cianNeon)
@@ -317,7 +322,7 @@ def loginMenu():
     while finished == False:
 
         mousePos = pygame.mouse.get_pos()
-        myScreen.blit(back, (0, 0))
+        myScreen.blit(backMenu, (0, 0))
 
         #Título principal
         enterCurrentPlayer = font.render("Enter player name", True, cianNeon)
@@ -402,7 +407,7 @@ def rankingPlayers():
     while ranking:
 
         mousePos = pygame.mouse.get_pos()
-        myScreen.blit(back, (0, 0))
+        myScreen.blit(backMenu, (0, 0))
 
         #En caso de que quiera volver atrás
         goBack = font.render("Back to Menu", True, cianNeon)
@@ -451,7 +456,7 @@ def optionsMenu():
 
     while run:
 
-        myScreen.blit(back, (0, 0))
+        myScreen.blit(backMenu, (0, 0))
         #Detecta la posición del mouse
         mousePos = pygame.mouse.get_pos()
 
