@@ -151,13 +151,13 @@ def menu():
         optionsB = font.render("Options", True, cianNeon)
         quitB = font.render("Quit", True, cianNeon)
 
-        titleRect = title.get_rect(center=(width / 2, height / 7 + 70))
+        titleRect = title.get_rect(center=(width / 2, height / 7 + 50))
         playRect = playB.get_rect(center=(width / 2, height / 7 + 140))
-        loginRect = loginB.get_rect(center=(width / 2, height / 7 + 210))
-        newPlayerRect = newPlayerB.get_rect(center=(width / 2, height / 7 + 280))
-        rankingRect = rankingB.get_rect(center=(width / 2, height / 7 + 350))
-        optionsRect = optionsB.get_rect(center=(width / 2, height / 7 + 420))
-        quitRect = quitB.get_rect(center=(width / 2, height / 7 + 490))
+        loginRect = loginB.get_rect(center=(width / 2, height / 7 + 228))
+        newPlayerRect = newPlayerB.get_rect(center=(width / 2, height / 7 + 316))
+        rankingRect = rankingB.get_rect(center=(width / 2, height / 7 + 404))
+        optionsRect = optionsB.get_rect(center=(width / 2, height / 7 + 492))
+        quitRect = quitB.get_rect(center=(width / 2, height / 7 + 580))
 
         #Define los colores de los botones
         playColor = cianNeonOscuro if playRect.collidepoint(mousePos) else cianNeon
@@ -234,7 +234,7 @@ def newPlayerMenu():
 
         #Título principal
         enterNewPlayer = font.render("Enter new player name", True, cianNeon)
-        enterNewPlayerRect = enterNewPlayer.get_rect(center=(width / 2, height / 3))
+        enterNewPlayerRect = enterNewPlayer.get_rect(center=(width / 2, height / 5))
         myScreen.blit(enterNewPlayer, enterNewPlayerRect)
 
         #Lo que el usuario escribe
@@ -244,7 +244,7 @@ def newPlayerMenu():
 
         #En caso de que quiera volver atrás
         goBack = font.render("Back to Menu", True, cianNeon)
-        goBackRect = goBack.get_rect(center=(width / 2, height / 3 + 300))
+        goBackRect = goBack.get_rect(center=(width / 2, height / 3 + 400))
         goBackColor = cianNeonOscuro if goBackRect.collidepoint(mousePos) else cianNeon
         goBack = font.render("Back to Menu", True, goBackColor)
         myScreen.blit(goBack, goBackRect)
@@ -322,7 +322,7 @@ def loginMenu():
 
         #Título principal
         enterCurrentPlayer = font.render("Enter player name", True, cianNeon)
-        enterCurrentPlayerRect = enterCurrentPlayer.get_rect(center=(width / 2, height / 3))
+        enterCurrentPlayerRect = enterCurrentPlayer.get_rect(center=(width / 2, height / 5))
         myScreen.blit(enterCurrentPlayer, enterCurrentPlayerRect)
 
         #Lo que el usuario escribe
@@ -332,7 +332,7 @@ def loginMenu():
 
         #En caso de que quiera volver atrás
         goBack = font.render("Back to Menu", True, cianNeon)
-        goBackRect = goBack.get_rect(center=(width / 2, height / 3 + 300))
+        goBackRect = goBack.get_rect(center=(width / 2, height / 3 + 400))
         goBackColor = cianNeonOscuro if goBackRect.collidepoint(mousePos) else cianNeon
         goBack = font.render("Back to Menu", True, goBackColor)
         myScreen.blit(goBack, goBackRect)
@@ -465,10 +465,10 @@ def optionsMenu():
         muteEffects = font.render(f"Effects: {'ON' if not effectsMuted else 'OFF'}", True, cianNeon if not effectsMuted else cianNeonOscuro)
         goBack = font.render("Back to Menu", True, cianNeon)
 
-        titleRect = title.get_rect(center=(width / 2, height/4))
+        titleRect = title.get_rect(center=(width / 2, height / 5))
         muteMusicRect = muteMusic.get_rect(center=(width / 2, height / 2))
         muteEffectsRect = muteEffects.get_rect(center=(width / 2, height / 2 + 100))
-        goBackRect = goBack.get_rect(center=(width / 2, height / 2 + 200))
+        goBackRect = goBack.get_rect(center=(width / 2, height / 2 + 300))
 
         #Determina el color del botón
         goBackColor = cianNeonOscuro if goBackRect.collidepoint(mousePos) else cianNeon
