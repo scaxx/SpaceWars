@@ -221,8 +221,6 @@ def menu():
 #Función: Menú para crear nuevo jugador
 def newPlayerMenu():
 
-    pygame.display.set_caption("Create New Player")
-
     #Iniciamos la variable donde se guardará el nombre (temporalmente)
     newPlayer = ""
     finished = False
@@ -311,8 +309,6 @@ def newPlayerMenu():
 #Función: Menú para iniciar con un jugador existente
 def loginMenu():
 
-    pygame.display.set_caption("Enter Player Name")
-
     #Iniciamos la variable donde se guardará el nombre (temporalmente)
     currentPlayer = ""
     finished = False
@@ -394,8 +390,6 @@ def loginMenu():
 
 #Función: Ranking de jugadores
 def rankingPlayers():
-
-    pygame.display.set_caption("Top 10")
 
     #Obtengo el diccionario de jugadores
     usersData = users.loadUsers() 
@@ -930,7 +924,7 @@ def main():
 
         #Manejo de eventos
         run, goHome, musicMuted, effectsMuted = handleEvents(run, homeButtonX, buttonY, buttonWidth, musicMuted, effectsMuted)
-        
+
         if not run:
             if currentPlayer is not None and coinsCollected > 0:
                 usersData = users.loadUsers()
