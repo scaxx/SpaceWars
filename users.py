@@ -65,3 +65,7 @@ def rankingSort(users):
     )
 
     return sortedR[:10]
+
+def addCoins(username, users, coins):
+
+    users[username]["totalCoins"] += coins
