@@ -31,6 +31,8 @@ def createUser(username, users):
         "totalCoins" : 0,
         "unlockedSkins" : ["default"],
         "equippedSkin": "default",
+        "unlockedBackgrounds" : ["default"],
+        "equippedBackground": "default",
         "scores": []
     })
 
@@ -75,3 +77,24 @@ def rankingSort(users):
 def addCoins(username, users, coins):
 
     users[username]["totalCoins"] += coins
+
+def buyShip(username, users, shipKey, price):
+
+    if shipKey in users[username]["unlockedSkins"] or price > users[username]["totalCoins"]:
+        
+        return False
+    
+    else:
+
+        users[username]["unlockedSkins"].append(shipKey)
+        users[username]["totalCoins"] -= price
+        return True
+
+def equipShip(username, users, shipKey):
+
+    if shipKey not in users[username]["unlockedSkins"]:
+
+        return False
+
+    users[username]["equippedSkin"] = shipKey
+    return True
