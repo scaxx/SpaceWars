@@ -228,7 +228,7 @@ def menu():
                     pygame.quit()
                     quit()
 
-        pygame.time.delay(500)
+        pygame.time.delay(200)
 
 #Función: Menú para crear nuevo jugador
 def newPlayerMenu():
@@ -461,6 +461,7 @@ def rankingPlayers():
 #Función: Menú de la tienda
 def shopMenu():
 
+    usersData = users.loadUsers()
     shopping = True
 
     while shopping:
@@ -479,6 +480,19 @@ def shopMenu():
         goBackColor = cianNeonOscuro if goBackRect.collidepoint(mousePos) else cianNeon
         goBack = font.render("Back to Menu", True, goBackColor)
         myScreen.blit(goBack, goBackRect)
+
+        if currentPlayer is None:
+
+            msg = font.render("Log in to use the shop", True, cianNeonOscuro)
+            msgRect = msg.get_rect(center=(width / 2, height / 3))
+            myScreen.blit(msg, msgRect)
+
+        else:
+
+            coins = usersData[currentPlayer]["totalCoins"]
+            myScreen.blit(coin, (10, 15))
+            coinsText = font.render(f"{coins}", True, cianNeon)
+            myScreen.blit(coinsText, (10 + coinW + 10, 10))
 
         for event in pygame.event.get():
 
