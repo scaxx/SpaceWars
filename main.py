@@ -1,7 +1,8 @@
 import pygame
 import time
 import random #Se llaman todas las funciones necesarias para desarrollar el juego
-import users #Importamos el archivo que maneja la lógica de logueo de usuarios
+import users #Se importa el archivo que maneja la lógica de logueo de usuarios
+import shop #Se importa el archivo que maneja la tienda
 
 #Se inicializan funciones dentro de pygame
 pygame.font.init()
@@ -46,11 +47,15 @@ buttonX = 10  #Margen izquierdo
 buttonY = 10  #Margen arriba
 homeButtonX = width - buttonX - buttonWidth 
 
-#Configuración de jugador
-player = pygame.image.load("assets/ships/default.png") #Nave
-playerW = 70 #Tamaño
-playerH = 70 #Tamaño
-player = pygame.transform.scale(player, (playerW, playerH)) #Se crea el jugador
+#Función: Cargar la nave del jugador
+def loadShip(shipKey):
+
+    image = pygame.image.load(shop.ships[shipKey]["file"])
+    w, h = image.get_size()
+    factor = min(70 / w, 70 / h)
+    image = pygame.transform.scale(image, (int(w * factor), int(h * factor)))
+
+    return image
 
 #Configuración de moneda
 coin = pygame.image.load("assets/extras/coin.png") #Moneda
@@ -110,7 +115,6 @@ coinSpeed = 7 #Velocidad monedas
 bulletSpeed = 11 #Velocidad balas
 
 #Masks
-playerMask = pygame.mask.from_surface(player)
 coinMask = pygame.mask.from_surface(coin)
 rockMask = pygame.mask.from_surface(rock)
 asteroidMask = pygame.mask.from_surface(asteroid)
@@ -582,8 +586,9 @@ def draw(player, playerPosition, playerState, elapsedTime, soundButton, muteButt
     #Dibujar el escudo sobre la nave
     if shieldActive:
         shield.set_alpha(125)
-        shieldX = playerPosition[0] - (shieldW - playerW) // 2
-        shieldY = playerPosition[1] - (shieldH - playerH) // 2
+        shipW, shipH = player.get_size()
+        shieldX = playerPosition[0] - (shieldW - shipW) // 2
+        shieldY = playerPosition[1] - (shieldH - shipH) // 2
         myScreen.blit(shield, (shieldX, shieldY))
     else:
         shield.set_alpha(255)
@@ -868,6 +873,15 @@ def main():
     goHome = False
     playerHit = False
     playerState = "normal"
+
+    shipKey = "default"
+    if currentPlayer is not None:
+        usersData = users.loadUsers()
+        shipKey = usersData[currentPlayer]["equippedSkin"]
+
+    player = loadShip(shipKey)
+    playerW, playerH = player.get_size()
+    playerMask = pygame.mask.from_surface(player)
     playerPosition = [width // 2 - playerW, height - playerH - 10]
 
     #Se setean los contadores
