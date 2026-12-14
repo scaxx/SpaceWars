@@ -153,15 +153,17 @@ def menu():
         newPlayerB = font.render("New Player", True, cianNeon)
         rankingB = font.render("Top 10", True, cianNeon)
         optionsB = font.render("Options", True, cianNeon)
+        shopB = font.render("Shop", True, cianNeon)
         quitB = font.render("Quit", True, cianNeon)
 
-        titleRect = title.get_rect(center=(width / 2, height / 7 + 50))
-        playRect = playB.get_rect(center=(width / 2, height / 7 + 140))
-        loginRect = loginB.get_rect(center=(width / 2, height / 7 + 228))
-        newPlayerRect = newPlayerB.get_rect(center=(width / 2, height / 7 + 316))
-        rankingRect = rankingB.get_rect(center=(width / 2, height / 7 + 404))
-        optionsRect = optionsB.get_rect(center=(width / 2, height / 7 + 492))
-        quitRect = quitB.get_rect(center=(width / 2, height / 7 + 580))
+        titleRect = title.get_rect(center=(width / 2, height / 8 + 50))
+        playRect = playB.get_rect(center=(width / 2, height / 8 + 140))
+        loginRect = loginB.get_rect(center=(width / 2, height / 8 + 213))
+        newPlayerRect = newPlayerB.get_rect(center=(width / 2, height / 8 + 287))
+        rankingRect = rankingB.get_rect(center=(width / 2, height / 8 + 360))
+        optionsRect = optionsB.get_rect(center=(width / 2, height / 8 + 433))
+        shopRect = shopB.get_rect(center=(width / 2, height / 8 + 507))
+        quitRect = quitB.get_rect(center=(width / 2, height / 8 + 580))
 
         #Define los colores de los botones
         playColor = cianNeonOscuro if playRect.collidepoint(mousePos) else cianNeon
@@ -169,6 +171,7 @@ def menu():
         newPlayerColor = cianNeonOscuro if newPlayerRect.collidepoint(mousePos) else cianNeon
         rankingColor = cianNeonOscuro if rankingRect.collidepoint(mousePos) else cianNeon
         optionsColor = cianNeonOscuro if optionsRect.collidepoint(mousePos) else cianNeon
+        shopColor = cianNeonOscuro if shopRect.collidepoint(mousePos) else cianNeon
         quitColor = cianNeonOscuro if quitRect.collidepoint(mousePos) else cianNeon
 
         #Re-renderiza los botones con los colores actualizados
@@ -177,6 +180,7 @@ def menu():
         newPlayerB = font.render("New Player", True, newPlayerColor)
         rankingB = font.render("Top 10", True, rankingColor)
         optionsB = font.render("Options", True, optionsColor)
+        shopB = font.render("Shop", True, shopColor)
         quitB = font.render("Quit", True, quitColor)
 
         #Dibuja los botones
@@ -186,6 +190,7 @@ def menu():
         myScreen.blit(newPlayerB, newPlayerRect)
         myScreen.blit(rankingB, rankingRect)
         myScreen.blit(optionsB, optionsRect)
+        myScreen.blit(shopB, shopRect)
         myScreen.blit(quitB, quitRect)
 
         pygame.display.update()
@@ -215,6 +220,9 @@ def menu():
                 elif optionsRect.collidepoint(event.pos):
                     selected.play()
                     optionsMenu()
+                elif shopRect.collidepoint(event.pos):
+                    selected.play()
+                    shopMenu()
                 elif quitRect.collidepoint(event.pos):
                     selected.play()
                     pygame.quit()
@@ -449,6 +457,48 @@ def rankingPlayers():
         pygame.display.update()
 
     return
+
+#Función: Menú de la tienda
+def shopMenu():
+
+    shopping = True
+
+    while shopping:
+
+        mousePos = pygame.mouse.get_pos()
+        myScreen.blit(backMenu, (0, 0))
+
+        #Desplegamos el título
+        title = font.render("Shop", True, cianNeon)
+        titleRect = title.get_rect(center=(width / 2, height / 5))
+        myScreen.blit(title, titleRect)
+
+        #En caso de que quiera volver atrás
+        goBack = font.render("Back to Menu", True, cianNeon)
+        goBackRect = goBack.get_rect(center=(width / 2, height / 3 + 400))
+        goBackColor = cianNeonOscuro if goBackRect.collidepoint(mousePos) else cianNeon
+        goBack = font.render("Back to Menu", True, goBackColor)
+        myScreen.blit(goBack, goBackRect)
+
+        for event in pygame.event.get():
+
+            if event.type == pygame.QUIT:
+
+                pygame.quit()
+                quit()
+
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                        
+                if goBackRect.collidepoint(event.pos):
+
+                    selected.play()
+                    shopping = False
+                    break
+
+        pygame.display.update()
+
+    return
+
 
 #Función: Menú de opciones   
 def optionsMenu():
