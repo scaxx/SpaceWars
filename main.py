@@ -470,6 +470,16 @@ def shopMenu():
 
     usersData = users.loadUsers()
     shopping = True
+    currentI = 0
+
+    #Precarga de las imágenes de las naves y los fondos al abrir la tienda
+    for iType, iKey in shop.shopItems:
+        if iType == "ship":
+            img = pygame.image.load(shop.ships[iKey]["file"])
+            shop.ships[iKey]["img"] = pygame.transform.scale(img, (120, 120))
+        else:
+            img = pygame.image.load(shop.backgrounds[iKey]["file"])
+            shop.backgrounds[iKey]["img"] = pygame.transform.scale(img, (200, 140))
 
     while shopping:
 
@@ -503,12 +513,33 @@ def shopMenu():
 
             #Dibujamos la tarjeta en la tienda y las flechas para cambiar el objeto a comprar
             myScreen.blit(card, (450, height / 2 - 200)) #Tarjeta
+           
             leftRect = leftA.get_rect(center=(270, height / 2))
             left = leftHoverA if leftRect.collidepoint(mousePos) else leftA
             myScreen.blit(left, leftRect) #Flecha izquierda
+           
             rightRect = rightA.get_rect(center=(930, height / 2))
             right = rightHoverA if rightRect.collidepoint(mousePos) else rightA
             myScreen.blit(right, rightRect) #Flecha derecha
+
+            #Se muestra el item actual
+            iType, iKey = shop.shopItems[currentI]
+
+            if iType == "ship":
+                item = shop.ships[iKey]
+            else:
+                item = shop.backgrounds[iKey]
+
+            imgRect = item["img"].get_rect(center=(width / 2, height / 2 - 30))
+            myScreen.blit(item["img"], imgRect)
+
+            nameText = font.render(item["name"], True, cianNeon)
+            nameRect = nameText.get_rect(center=(width / 2, height / 2 - 143))
+            myScreen.blit(nameText, nameRect)
+
+            priceText = font.render(f"{item["price"]} coins", True, cianNeon)
+            priceRect = priceText.get_rect(center=(width / 2, height / 2 + 96))
+            myScreen.blit(priceText, priceRect)
 
         for event in pygame.event.get():
 
@@ -528,10 +559,12 @@ def shopMenu():
                 if currentPlayer is not None and leftRect.collidepoint(event.pos):
 
                     selected.play()
+                    currentI = (currentI - 1) % len(shop.shopItems)
 
                 if currentPlayer is not None and rightRect.collidepoint(event.pos):
 
                     selected.play()
+                    currentI = (currentI + 1) % len(shop.shopItems)
 
         pygame.display.update()
 

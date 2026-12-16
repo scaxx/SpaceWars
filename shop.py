@@ -21,3 +21,13 @@ backgrounds = {
 
 shipKeys = list(ships.keys())
 backgroundKeys = list(backgrounds.keys())
+
+shopItems = []
+
+for key in ships:
+
+    shopItems.append(("ship", key))
+
+for key in backgrounds:
+
+    shopItems.append(("background", key))
