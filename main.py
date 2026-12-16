@@ -22,6 +22,13 @@ back = pygame.transform.scale(pygame.image.load("assets/backgrounds/default.jpeg
 icon = pygame.image.load("assets/icon/icon.png") #Ícono del juego
 pygame.display.set_icon(icon) #Se muestra el ícono
 
+#Tienda
+card = pygame.transform.scale(pygame.image.load("assets/extras/shop_card.png"), (300, 400)) #Tarjeta para la tienda
+leftA = pygame.image.load("assets/extras/arrow_left.png") #Flecha izquieda
+leftHoverA = pygame.image.load("assets/extras/arrow_left_hover.png") #Flecha izquieda cuando se le hace hover
+rightA = pygame.image.load("assets/extras/arrow_right.png") #Flecha derecha
+rightHoverA = pygame.image.load("assets/extras/arrow_right_hover.png") #Flecha derecha cuando se le hace hover
+
 #Configuración de música
 pygame.mixer.music.load("assets/sound/music.mp3") #Música del juego
 pygame.mixer.music.play(-1)
@@ -494,6 +501,15 @@ def shopMenu():
             coinsText = font.render(f"{coins}", True, cianNeon)
             myScreen.blit(coinsText, (10 + coinW + 10, 10))
 
+            #Dibujamos la tarjeta en la tienda y las flechas para cambiar el objeto a comprar
+            myScreen.blit(card, (450, height / 2 - 200)) #Tarjeta
+            leftRect = leftA.get_rect(center=(270, height / 2))
+            left = leftHoverA if leftRect.collidepoint(mousePos) else leftA
+            myScreen.blit(left, leftRect) #Flecha izquierda
+            rightRect = rightA.get_rect(center=(930, height / 2))
+            right = rightHoverA if rightRect.collidepoint(mousePos) else rightA
+            myScreen.blit(right, rightRect) #Flecha derecha
+
         for event in pygame.event.get():
 
             if event.type == pygame.QUIT:
@@ -508,6 +524,14 @@ def shopMenu():
                     selected.play()
                     shopping = False
                     break
+
+                if currentPlayer is not None and leftRect.collidepoint(event.pos):
+
+                    selected.play()
+
+                if currentPlayer is not None and rightRect.collidepoint(event.pos):
+
+                    selected.play()
 
         pygame.display.update()
 
