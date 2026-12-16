@@ -551,15 +551,15 @@ def shopMenu():
             myScreen.blit(item["img"], imgRect)
 
             nameText = smallFont.render(item["name"], True, cianNeon)
-            nameRect = nameText.get_rect(center=(cardX + card.get_width() // 2, cardY + 100))
+            nameRect = nameText.get_rect(center=(cardX + card.get_width() // 2, cardY + 90))
             myScreen.blit(nameText, nameRect)
 
             priceText = smallFont.render(f"{item['price']} coins", True, cianNeon)
-            priceRect = priceText.get_rect(center=(width / 2, height / 2 + 125))
+            priceRect = priceText.get_rect(center=(width / 2, height / 2 + 145))
             myScreen.blit(priceText, priceRect)
 
             buyText = smallFont.render("Buy", True, cianNeon)
-            buyTextRect = buyText.get_rect(center=(width / 2, height / 2 + 190))
+            buyTextRect = buyText.get_rect(center=(width / 2, height / 2 + 210))
             buyTextColor = cianNeonOscuro if buyTextRect.collidepoint(mousePos) else cianNeon
             buyText = smallFont.render("Buy", True, buyTextColor)
             myScreen.blit(buyText, buyTextRect)
