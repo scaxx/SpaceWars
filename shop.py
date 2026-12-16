@@ -7,3 +7,17 @@ ships = {
     "black_purple": {"name": "Black Interceptor", "price": 20, "file": "assets/ships/black_purple.png"},
 }
 
+backgrounds = {
+    "default": {"name": "Space Sky", "price": 0, "file": "assets/backgrounds/default.jpeg"},
+    "bg1": {"name": "Far Away Galaxy", "price": 3, "file": "assets/backgrounds/background1.jpeg"},
+    "bg2": {"name": "Blue Sky", "price": 8, "file": "assets/backgrounds/background2.jpeg"},
+    "bg3": {"name": "Pink Galaxy", "price": 12, "file": "assets/backgrounds/background3.jpeg"},
+    "bg4": {"name": "Nebula", "price": 15, "file": "assets/backgrounds/background4.jpeg"},
+    "bg5": {"name": "Lonely Planet", "price": 20, "file": "assets/backgrounds/background5.jpeg"},
+    "bg6": {"name": "Colorful Galaxy", "price": 18, "file": "assets/backgrounds/background6.jpeg"},
+    "bg7": {"name": "Bright Star", "price": 8, "file": "assets/backgrounds/background7.jpeg"},
+    "bg8": {"name": "That Galaxy", "price": 16, "file": "assets/backgrounds/background8.jpeg"},
+}
+
+shipKeys = list(ships.keys())
+backgroundKeys = list(backgrounds.keys())
