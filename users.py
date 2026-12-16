@@ -57,7 +57,7 @@ def rankingSort(users):
         #La lista de partidas no está vacía
         if data["scores"]:
 
-            bestGame = max(data["scores"], key = lambda game: game["points"])
+            bestGame = max(data["scores"], key = lambda game: (game["points"], game["time"]))
 
             activeUsers.append({
                 "username": username, 
@@ -68,7 +68,7 @@ def rankingSort(users):
 
     sortedR = sorted (
 
-        activeUsers, key = lambda x: x["score"], reverse = True
+        activeUsers, key = lambda x: (x["score"], x["time"]), reverse = True
 
     )
 
