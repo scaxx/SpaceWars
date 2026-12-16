@@ -13,17 +13,24 @@ width, height = 1200, 800 #Ancho y alto de la pantalla
 myScreen = pygame.display.set_mode((width, height)) #Se utilizan las variables definidas anteriormente
 pygame.display.set_caption("Space Wars") #Se muestra el nombre del juego
 
+#Panel para mostrar títulos
+panel = pygame.transform.smoothscale(pygame.image.load("assets/buttons/button.png"), (550, 110))
+widePanel = pygame.transform.smoothscale(pygame.image.load("assets/buttons/wide_button.png"), (890, 110))
+
 #Configuración de fuentes y fondo
 cianNeon = (0, 255, 245) #Color para las letras
 cianNeonOscuro = (0, 180, 220) #Color para seleccionado
 font = pygame.font.Font("assets/fonts/Silkscreen-Regular.ttf", 35) #Fuente
+smallFont = pygame.font.Font("assets/fonts/Silkscreen-Regular.ttf", 18) #Fuente para la tarjeta de la tienda
 backMenu = pygame.transform.scale(pygame.image.load("assets/backgrounds/menu.jpg"), (width, height)) #Fondo menús
 back = pygame.transform.scale(pygame.image.load("assets/backgrounds/default.jpeg"), (width, height)) #Fondo partida
 icon = pygame.image.load("assets/icon/icon.png") #Ícono del juego
 pygame.display.set_icon(icon) #Se muestra el ícono
 
 #Tienda
-card = pygame.transform.scale(pygame.image.load("assets/extras/shop_card.png"), (300, 400)) #Tarjeta para la tienda
+card = pygame.transform.scale(pygame.image.load("assets/extras/shop_card.png"), (360, 440)) #Tarjeta para la tienda
+cardX = (width - card.get_width()) // 2 #Centrada en horizontal
+cardY = (height - card.get_height()) // 2 #Distancia desde arriba
 leftA = pygame.image.load("assets/extras/arrow_left.png") #Flecha izquieda
 leftHoverA = pygame.image.load("assets/extras/arrow_left_hover.png") #Flecha izquieda cuando se le hace hover
 rightA = pygame.image.load("assets/extras/arrow_right.png") #Flecha derecha
@@ -151,7 +158,7 @@ def menu():
         mousePos = pygame.mouse.get_pos()
 
         #Renderiza los botones
-        title = font.render("Welcome to Space Wars!", True, cianNeon)
+        title = font.render("Space Wars", True, cianNeon)
 
         playerName(currentPlayer)
         
@@ -163,7 +170,8 @@ def menu():
         shopB = font.render("Shop", True, cianNeon)
         quitB = font.render("Quit", True, cianNeon)
 
-        titleRect = title.get_rect(center=(width / 2, height / 8 + 50))
+        titleRect = title.get_rect(center=(width / 2, height / 5))
+        panelRect = panel.get_rect(center=(titleRect.center))
         playRect = playB.get_rect(center=(width / 2, height / 8 + 140))
         loginRect = loginB.get_rect(center=(width / 2, height / 8 + 213))
         newPlayerRect = newPlayerB.get_rect(center=(width / 2, height / 8 + 287))
@@ -191,6 +199,7 @@ def menu():
         quitB = font.render("Quit", True, quitColor)
 
         #Dibuja los botones
+        myScreen.blit(panel, panelRect)
         myScreen.blit(title, titleRect)
         myScreen.blit(playB, playRect)
         myScreen.blit(loginB, loginRect)
@@ -254,6 +263,8 @@ def newPlayerMenu():
         #Título principal
         enterNewPlayer = font.render("Enter new player name", True, cianNeon)
         enterNewPlayerRect = enterNewPlayer.get_rect(center=(width / 2, height / 5))
+        bigPanelRect = widePanel.get_rect(center = enterNewPlayerRect.center)
+        myScreen.blit(widePanel, bigPanelRect)
         myScreen.blit(enterNewPlayer, enterNewPlayerRect)
 
         #Lo que el usuario escribe
@@ -342,6 +353,8 @@ def loginMenu():
         #Título principal
         enterCurrentPlayer = font.render("Enter player name", True, cianNeon)
         enterCurrentPlayerRect = enterCurrentPlayer.get_rect(center=(width / 2, height / 5))
+        bigPanelRect = widePanel.get_rect(center = enterCurrentPlayerRect.center)
+        myScreen.blit(widePanel, bigPanelRect)
         myScreen.blit(enterCurrentPlayer, enterCurrentPlayerRect)
 
         #Lo que el usuario escribe
@@ -425,6 +438,8 @@ def rankingPlayers():
         #Desplegamos el título
         title = font.render("Top 10", True, cianNeon)
         titleRect = title.get_rect(center=(width / 2, height / 5))
+        panelRect = panel.get_rect(center = titleRect.center)
+        myScreen.blit(panel, panelRect)
         myScreen.blit(title, titleRect)
 
         #En caso de que quiera volver atrás
@@ -458,7 +473,7 @@ def rankingPlayers():
             )
 
             topPlayer = font.render(string, True, cianNeon)
-            topPlayerRect = topPlayer.get_rect(center=(width / 2, height / 5 + (i * 40)))
+            topPlayerRect = topPlayer.get_rect(center=(width / 2, height / 3.5 + (i * 40)))
             myScreen.blit(topPlayer ,topPlayerRect)
 
         pygame.display.update()
@@ -479,7 +494,7 @@ def shopMenu():
             shop.ships[iKey]["img"] = pygame.transform.scale(img, (120, 120))
         else:
             img = pygame.image.load(shop.backgrounds[iKey]["file"])
-            shop.backgrounds[iKey]["img"] = pygame.transform.scale(img, (200, 140))
+            shop.backgrounds[iKey]["img"] = pygame.transform.scale(img, (210, 140))
 
     while shopping:
 
@@ -489,11 +504,13 @@ def shopMenu():
         #Desplegamos el título
         title = font.render("Shop", True, cianNeon)
         titleRect = title.get_rect(center=(width / 2, height / 5))
+        panelRect = panel.get_rect(center = titleRect.center)
+        myScreen.blit(panel, panelRect)
         myScreen.blit(title, titleRect)
 
         #En caso de que quiera volver atrás
         goBack = font.render("Back to Menu", True, cianNeon)
-        goBackRect = goBack.get_rect(center=(width / 2, height / 3 + 400))
+        goBackRect = goBack.get_rect(center=(width / 2, height / 3 + 450))
         goBackColor = cianNeonOscuro if goBackRect.collidepoint(mousePos) else cianNeon
         goBack = font.render("Back to Menu", True, goBackColor)
         myScreen.blit(goBack, goBackRect)
@@ -512,7 +529,7 @@ def shopMenu():
             myScreen.blit(coinsText, (10 + coinW + 10, 10))
 
             #Dibujamos la tarjeta en la tienda y las flechas para cambiar el objeto a comprar
-            myScreen.blit(card, (450, height / 2 - 200)) #Tarjeta
+            myScreen.blit(card, (cardX, cardY + 40)) #Tarjeta 
            
             leftRect = leftA.get_rect(center=(270, height / 2))
             left = leftHoverA if leftRect.collidepoint(mousePos) else leftA
@@ -530,16 +547,22 @@ def shopMenu():
             else:
                 item = shop.backgrounds[iKey]
 
-            imgRect = item["img"].get_rect(center=(width / 2, height / 2 - 30))
+            imgRect = item["img"].get_rect(center=(width / 2, height / 2 - 20))
             myScreen.blit(item["img"], imgRect)
 
-            nameText = font.render(item["name"], True, cianNeon)
-            nameRect = nameText.get_rect(center=(width / 2, height / 2 - 143))
+            nameText = smallFont.render(item["name"], True, cianNeon)
+            nameRect = nameText.get_rect(center=(cardX + card.get_width() // 2, cardY + 100))
             myScreen.blit(nameText, nameRect)
 
-            priceText = font.render(f"{item["price"]} coins", True, cianNeon)
-            priceRect = priceText.get_rect(center=(width / 2, height / 2 + 96))
+            priceText = smallFont.render(f"{item['price']} coins", True, cianNeon)
+            priceRect = priceText.get_rect(center=(width / 2, height / 2 + 125))
             myScreen.blit(priceText, priceRect)
+
+            buyText = smallFont.render("Buy", True, cianNeon)
+            buyTextRect = buyText.get_rect(center=(width / 2, height / 2 + 190))
+            buyTextColor = cianNeonOscuro if buyTextRect.collidepoint(mousePos) else cianNeon
+            buyText = smallFont.render("Buy", True, buyTextColor)
+            myScreen.blit(buyText, buyTextRect)
 
         for event in pygame.event.get():
 
@@ -566,6 +589,9 @@ def shopMenu():
                     selected.play()
                     currentI = (currentI + 1) % len(shop.shopItems)
 
+                if currentPlayer is not None and buyTextRect.collidepoint(event.pos):
+                    selected.play()
+
         pygame.display.update()
 
     return
@@ -591,6 +617,7 @@ def optionsMenu():
         goBack = font.render("Back to Menu", True, cianNeon)
 
         titleRect = title.get_rect(center=(width / 2, height / 5))
+        panelRect = panel.get_rect(center = titleRect.center)
         muteMusicRect = muteMusic.get_rect(center=(width / 2, height / 2))
         muteEffectsRect = muteEffects.get_rect(center=(width / 2, height / 2 + 100))
         goBackRect = goBack.get_rect(center=(width / 2, height / 2 + 300))
@@ -601,6 +628,7 @@ def optionsMenu():
         #Re-renderiza los botones con los colores actualizados
         goBack = font.render("Back to Menu", True, goBackColor)
 
+        myScreen.blit(panel, panelRect)
         myScreen.blit(title, titleRect)
         myScreen.blit(muteMusic, muteMusicRect)
         myScreen.blit(muteEffects, muteEffectsRect)

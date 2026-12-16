@@ -19,9 +19,6 @@ backgrounds = {
     "bg8": {"name": "That Galaxy", "price": 16, "file": "assets/backgrounds/background8.jpeg"},
 }
 
-shipKeys = list(ships.keys())
-backgroundKeys = list(backgrounds.keys())
-
 shopItems = []
 
 for key in ships:
